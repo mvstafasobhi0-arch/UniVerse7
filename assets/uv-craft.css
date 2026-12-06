@@ -1,0 +1,288 @@
+/* ==========================================================================
+   uv-craft.css — kb13 detail layer (loaded LAST on every page)
+   --------------------------------------------------------------------------
+   One file, six jobs: type scale, vertical rhythm, interaction states,
+   accessibility, page furniture, image/CLS hygiene.
+
+   To revert: delete the single <link rel="stylesheet" href="assets/uv-craft.css">
+   at the end of each page (and assets/uv-craft.js). Nothing else in the
+   build depends on this file; every rule here is additive.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS — one scale, referenced by everything below.
+      Spacing is a 4px grid: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80.
+      Type is a 1.25-ish ladder: 12.5 / 14 / 15 / 18 / 18.5 / 21 / 24 / 34 / 44.
+   -------------------------------------------------------------------------- */
+html body{
+  --uv-s1:4px;  --uv-s2:8px;  --uv-s3:12px; --uv-s4:16px; --uv-s5:24px;
+  --uv-s6:32px; --uv-s7:48px; --uv-s8:64px; --uv-s9:80px;
+  --uv-t-cap:12.5px; --uv-t-meta:14px; --uv-t-ui:15px; --uv-t-body:18px;
+  --uv-t-h4:18.5px; --uv-t-lead:21px; --uv-t-h3:24px; --uv-t-h2:34px; --uv-t-h1:44px;
+  --uv-lh-body:1.7; --uv-lh-head:1.24;
+  --uv-radius:10px;
+  --uv-focus:#ffffff;                 /* ring core: visible on dark photos */
+  --uv-focus-halo:rgba(38,23,18,.92); /* halo: visible on light paper */
+  --uv-ring:0 0 0 5.5px var(--uv-focus-halo);
+  --uv-ease:cubic-bezier(.22,.61,.21,1);
+  --uv-t-fast:160ms; --uv-t-mid:260ms;
+}
+@media (max-width:760px){
+  html body{
+    --uv-s8:48px; --uv-s9:56px;
+    --uv-t-h2:26px; --uv-t-h3:20px; --uv-t-h4:17px; --uv-t-lead:19px;
+    --uv-t-body:17px; --uv-t-ui:14.5px; --uv-t-meta:13.5px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPE SCALE — restore the gap between page title, section title and
+      sub-head that the layered build had flattened (h2 was 43px against a
+      46px h1, h4 was 15.5px, smaller than body copy).
+   -------------------------------------------------------------------------- */
+html body h2,
+html body .h2x,
+html body .sec h2,
+html body .phead h2,
+html body .shead h2,
+html body .sec-h h2,
+html body .figs-h h2{
+  font-size:var(--uv-t-h2)!important;
+  line-height:var(--uv-lh-head)!important;
+  letter-spacing:-.012em!important;
+  font-weight:700!important;
+}
+html body h3,
+html body .pg h3,
+html body .rc-card b{
+  font-size:var(--uv-t-h3)!important;
+  line-height:1.38!important;
+  letter-spacing:0!important;
+  font-weight:600!important;
+}
+html body h4{font-size:var(--uv-t-h4)!important;line-height:1.42!important;letter-spacing:0!important;font-weight:700!important}
+
+/* Arabic gets its own leading: no tracking (it breaks the joins), looser lines */
+html[lang="ar"] body h2,html[lang="ar"] body .h2x,html[lang="ar"] body .sec h2,
+html[lang="ar"] body .phead h2,html[lang="ar"] body .shead h2,html[lang="ar"] body .figs-h h2{
+  line-height:1.36!important;letter-spacing:0!important;
+}
+html[lang="ar"] body h3,html[lang="ar"] body h4{line-height:1.5!important;letter-spacing:0!important}
+html[lang="ar"] body p,html[lang="ar"] body li,html[lang="ar"] body dd{line-height:1.82!important}
+html[lang="ar"] body .lede,html[lang="ar"] body .lede3{line-height:1.78!important}
+
+/* UI text: buttons, tabs, chips, nav and form controls share one size */
+html body .btn,
+html body .btn-fill,
+html body .btn-line,
+html body .btn-sm,
+html body .srch-go,
+html body .btn-login,
+html body .sicon,
+html body .pf-act button,
+html body .u-a11y button{
+  font-size:var(--uv-t-ui)!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+}
+/* the hero pair keeps the kb12 sizes: that composition was signed off */
+html body .hcta{letter-spacing:0!important}
+
+/* meta rows, captions, breadcrumb: one step under body, never under 13px */
+html body .crumb,
+html body .nmeta,
+html body .cap,
+html body small,
+html body .nf-crumb{font-size:var(--uv-t-meta)!important;line-height:1.6!important}
+html body .sysno,
+html body .kick2,
+html body .ovl{font-size:var(--uv-t-cap)!important;line-height:1.5!important}
+html[lang="en"] body .sysno,
+html[lang="en"] body .kick2{letter-spacing:.14em!important}
+html[lang="ar"] body .sysno,
+html[lang="ar"] body .kick2{letter-spacing:0!important}
+
+/* figures and table numbers line up */
+html body table,
+html body .num,
+html body .figs b,
+html body .st2 b,
+html body .jr-st b,
+html body [data-count]{font-variant-numeric:tabular-nums}
+
+/* --------------------------------------------------------------------------
+   3. VERTICAL RHYTHM — one section cadence, one head block, one card padding.
+   -------------------------------------------------------------------------- */
+html body section.pg,
+html body section.sec,
+html body section.fsec,
+html body section.dates,
+html body section.steps,
+html body section.req,
+html body section.fees,
+html body section.sch,
+html body section.faq,
+html body section.trk,
+html body section.sys,
+html body section.evts{
+  padding-block:var(--uv-s9);
+}
+html body section.cta-band{padding-block:var(--uv-s8)}
+
+/* section head: eyebrow -> title -> lede, always the same two gaps */
+html body :is(.kick2,.sysno,.ovl,.shead .ovl){margin-bottom:var(--uv-s3)}
+html body :is(.h2x,.sec-h h2,.shead h2,.figs-h h2){margin-top:0;margin-bottom:var(--uv-s4)}
+html body :is(.lede3,.shead p){margin-top:0;margin-bottom:var(--uv-s6);max-width:70ch}
+
+/* body copy: paragraphs breathe, lists stay tight to their lead-in */
+html body p + p{margin-top:var(--uv-s4)}
+html body p + ul,
+html body p + ol,
+html body p + table,
+html body p + .rc-grid{margin-top:var(--uv-s5)}
+html body li + li{margin-top:var(--uv-s2)}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTION STATES — every control gets hover, active and a focus ring
+      that is visible on paper and on photography alike (white core + dark halo).
+   -------------------------------------------------------------------------- */
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2.5px solid var(--uv-focus)!important;
+  outline-offset:2px!important;
+  box-shadow:var(--uv-ring)!important;
+  border-radius:inherit;
+  text-decoration:none;
+}
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea):focus:not(:focus-visible){outline:none!important}
+
+/* links in running text */
+html body .art a,html body .lg a,html body dd a{text-underline-offset:3px;text-decoration-thickness:1px;
+  transition:text-decoration-thickness var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){
+  html body .art a:hover,html body .lg a:hover,html body dd a:hover{text-decoration-thickness:2px}
+}
+
+/* buttons: one step darker, 1px lift, no layout shift */
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login,.pf-act button,.u-a11y button){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease),
+    box-shadow var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .btn-fill:hover,
+  html body .srch-go:hover,
+  html body .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(38,23,18,.5)}
+  html body .btn-line:hover{transform:translateY(-1px)}
+}
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login):active{transform:translateY(0)!important;box-shadow:none!important}
+html body :is(.btn,button)[disabled],
+html body .is-disabled{opacity:.42!important;cursor:not-allowed!important;transform:none!important;box-shadow:none!important}
+
+/* chips, tabs, in-page section map, filter buttons */
+html body :is(.chip,.kbmap a,.pf-chips button,.fltr button,.aud-chip,.uv-chips button,.subnav a){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .kbmap a:hover{background:rgba(38,23,18,.06);transform:translateY(-1px)}
+  html body .chip:hover{border-color:currentColor}
+}
+html body .kbmap a:active{transform:translateY(0)}
+
+/* nav: current page is marked in the bar, inside the dropdowns and in the drawer */
+html body .mnav .nl{position:relative;transition:color var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .nl.on,
+html body .mnav .nl.grp-on{color:var(--crim,var(--c-bark-200))}
+html body .mnav .nl.on::after{
+  content:'';position:absolute;inset-inline:0;bottom:-7px;height:2px;border-radius:2px;
+  background:var(--crim,var(--c-bark-200));
+}
+html body .mnav .dd a{position:relative;transition:color var(--uv-t-fast) var(--uv-ease),padding-inline-start var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .dd a[aria-current="page"]{font-weight:800;color:var(--crim,var(--c-bark-200))}
+@media (hover:hover){
+  html body .mnav .dd a:hover{padding-inline-start:4px}
+}
+/* the dropdowns were hover-only; .open is set from the keyboard by uv-craft.js */
+html body .mnav > div.open > .dd,
+html body .mnav > div:focus-within > .dd{opacity:1;visibility:visible;transform:none}
+html body .md-b a.on,html body .md-b a[aria-current="page"]{color:var(--crim,var(--c-bark-200));font-weight:800}
+
+/* form controls: one height, one border, one focus treatment */
+html body :where(input[type="text"],input[type="email"],input[type="tel"],input[type="search"],
+  input[type="number"],input[type="date"],select,textarea){
+  border-radius:var(--uv-radius);
+  transition:border-color var(--uv-t-fast) var(--uv-ease),box-shadow var(--uv-t-fast) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body :where(input,select,textarea):focus-visible{border-color:var(--crim,var(--c-bark-200))!important}
+html body :where(input,textarea)::placeholder{color:color-mix(in srgb,currentColor 62%,transparent);opacity:1}
+
+/* --------------------------------------------------------------------------
+   5. ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+/* skip link: always the first thing the keyboard meets, never a hidden tab stop */
+html body .skiplink{
+  position:fixed;top:-70px;inset-inline-start:16px;z-index:1200;
+  display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:0 0 10px 10px;
+  font-size:var(--uv-t-ui);font-weight:800;text-decoration:none;
+  transition:top var(--uv-t-fast) var(--uv-ease);
+}
+html body .skiplink:focus-visible,
+html body .skiplink:focus{top:0}
+/* anchor targets clear the sticky masthead */
+html body :target{scroll-margin-top:112px}
+
+/* text over photography: a shadow so titles keep AA on the brightest banner */
+html body .phead h1,
+html body .phead .lede,
+html body .phead .sysno{text-shadow:0 1px 2px rgba(20,12,9,.42),0 8px 28px rgba(20,12,9,.30)}
+html body .phead .crumb{text-shadow:0 1px 2px rgba(20,12,9,.5)}
+
+/* selection + high-contrast preference */
+html body ::selection{background:rgba(138,20,50,.9);color:#fff}
+@media (prefers-contrast:more){
+  html body{--uv-focus-halo:#000}
+}
+
+/* reduced motion: kill reveal, parallax, count-ups and every transition */
+@media (prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+  html body .rv,html body .in,html body [class*="rv-"]{opacity:1!important;transform:none!important}
+  html body .hbg{transform:none!important}
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGE FURNITURE — breadcrumb, back-to-top
+   -------------------------------------------------------------------------- */
+html body .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--uv-s2)}
+html body .crumb a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){html body .crumb a:hover{border-bottom-color:currentColor}}
+html body .crumb b{font-weight:700}
+
+/* back to top: out of the tab order until it is actually shown */
+html body #toTop{
+  transition:opacity var(--uv-t-mid) var(--uv-ease),transform var(--uv-t-mid) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body #toTop:not(.show){visibility:hidden}
+html body #toTop.show{visibility:visible}
+@media (hover:hover){html body #toTop:hover{transform:translateY(-2px)}}
+html body #toTop:active{transform:translateY(0)}
+
+/* --------------------------------------------------------------------------
+   7. IMAGE + CLS HYGIENE
+      width/height attributes are set on every <img> in the build; this keeps
+      them responsive. :where() keeps specificity at 0 so component rules that
+      deliberately set an image height still win.
+   -------------------------------------------------------------------------- */
+html body :where(img[width][height]){height:auto;max-width:100%}
+
+/* kb14: logo keeps its natural aspect ratio everywhere */
+.brand img,.ft-brand img,.in-mark{width:auto!important;object-fit:contain}
+.ft-brand img{height:44px}
+
+/* kb14: program-fee panel empty state reads as deliberate, not an empty box */
+.pfc-r:has(> .pfc-e){display:grid;place-items:center;text-align:center;padding:36px 28px}
+.pfc-e{display:grid;justify-items:center;gap:14px;max-width:32ch;font-size:17px;font-weight:700;line-height:1.85}
+.pfc-e::before{content:"";width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:radial-gradient(circle,rgba(255,255,255,.55) 0 1.6px,transparent 1.7px) 50% 50%/9px 9px}
